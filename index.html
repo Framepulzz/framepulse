@@ -129,7 +129,17 @@ nav .btn{min-height:42px;padding:0 18px}
 /* behind the scenes */
 .band.yel{background:var(--yel);color:#000}
 .band.yel .lede{color:#000}
-.pols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,34px);padding-top:10px}
+.pols{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,21vw,270px);gap:clamp(18px,2.4vw,30px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 6px;padding:26px 6px 34px;margin:0 -6px;scrollbar-width:thin;scrollbar-color:#000 rgba(0,0,0,.12)}
+.pol{scroll-snap-align:start}
+.railnav{display:flex;justify-content:flex-end;gap:10px;margin-top:-8px}
+.railnav button{width:52px;height:52px;border-radius:50%;border:0;background:#000;color:var(--yel);font:700 22px/1 var(--body);cursor:pointer;transition:transform .15s}
+.railnav button:hover{transform:scale(1.08)}
+.railnav button:disabled{opacity:.3;cursor:default;transform:none}
+.pol.next{display:flex;flex-direction:column;justify-content:space-between;background:#000;color:#fff;text-decoration:none;aspect-ratio:auto}
+.pol.next .box{aspect-ratio:9/16;display:grid;place-content:center;gap:14px;text-align:center;border:2px dashed rgba(255,255,255,.4);border-radius:2px;padding:16px}
+.pol.next .box strong{font:900 clamp(38px,3.6vw,52px)/.92 var(--disp);text-transform:uppercase;color:var(--yel)}
+.pol.next .box em{font-style:normal;font-size:15px;color:#ddd}
+.pol.next b{color:#fff}.pol.next span{color:#bbb}
 .pol{position:relative;display:block;width:100%;background:#fff;color:#000;padding:10px 10px 14px;border:0;border-radius:4px;text-align:left;font:inherit;box-shadow:0 18px 34px rgba(0,0,0,.22);transform:rotate(var(--r,0deg));transition:transform .25s cubic-bezier(.2,.8,.2,1.2)}
 .pol:nth-child(4n+1){--r:-2.4deg}.pol:nth-child(4n+2){--r:1.6deg}.pol:nth-child(4n+3){--r:-1deg}.pol:nth-child(4n){--r:2.2deg}
 .pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.03);z-index:2}
@@ -140,7 +150,7 @@ nav .btn{min-height:42px;padding:0 18px}
 .pol .snd{position:absolute;top:20px;right:20px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
 .pol .snd::after{content:"";margin-left:3px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
 button.pol{cursor:pointer}
-@media(max-width:900px){.pols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.pols{grid-auto-columns:64vw}.railnav{display:none}}
 .hi{position:absolute;right:-10px;top:18px;background:var(--yel);color:#000;font:900 18px/1.05 var(--disp);text-transform:uppercase;padding:10px 14px;border-radius:6px;transform:rotate(4deg);box-shadow:0 10px 24px rgba(0,0,0,.3)}
 .said{margin-top:30px;padding:20px 22px;border:2px dashed rgba(255,255,255,.45);border-radius:14px}
 .said h3{margin-bottom:10px}
@@ -341,8 +351,9 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
   <div class="wrap">
     <div class="head">
       <div><h2>Behind the scenes</h2></div>
-      <p class="lede">The part nobody posts: the softboxes, the gimbal squats and the twelfth take of the same line. Tap a clip to watch it with sound.</p>
+      <p class="lede">The part nobody posts: the softboxes, the gimbal squats and the twelfth take of the same line. Tap a clip to watch it with sound, scroll sideways for more.</p>
     </div>
+    <div class="railnav"><button type="button" id="bprev" aria-label="Scroll behind-the-scenes back">&#8592;</button><button type="button" id="bnext" aria-label="Scroll behind-the-scenes forward">&#8594;</button></div>
     <div class="pols" id="bgrid"></div>
   </div>
 </section>
@@ -480,12 +491,17 @@ const SVC = [
  ['Real estate and retail','Walkthroughs, amenity reels and store launches that sell the square footage']
 ];
 const BTS = [
- ['bts-1','v','Two cams, one blazer','Interview setup with a cage rig and monitor'],
- ['bts-2','v','Two softboxes, one sandwich','Food shoot, lit like a movie star'],
- ['bts-gear','i','The whole kit','Two cameras, two gimbals, a drone, mics and one very round flash'],
+ ['bts-8','v','The overhead reach','Who needs a ladder when you have arms'],
  ['bts-5','v','Directing a squirrel','Yes, really. Gimbal low, mascot high'],
- ['bts-4','v','The reflector did the heavy lifting','Outdoor interview, softbox and bounce'],
+ ['bts-gear','i','The whole kit','Two cameras, two gimbals, a drone, mics and one very round flash'],
+ ['bts-7','v','Caught on the other camera','The rare moment I’m in front of the lens'],
+ ['bts-1','v','Two cams, one blazer','Interview setup with a cage rig and monitor'],
+ ['bts-10','v','Retail shoot, mid-take','Phone store, gimbal rolling, customers pretending not to look'],
+ ['bts-2','v','Two softboxes, one sandwich','Food shoot, lit like a movie star'],
  ['bts-xea','i','Waiting for the founder’s call to end','XEA Commercial Leasing office shoot'],
+ ['bts-9','v','Peace sign between takes','Morale is high. Battery is at 12%.'],
+ ['bts-4','v','The reflector did the heavy lifting','Outdoor interview, softbox and bounce'],
+ ['bts-11','v','Before anyone arrives','Two Sonys, two lights and the shot list'],
  ['bts-6','v','Site tour, mid-construction','Presenter-led real estate shoot'],
  ['bts-3','v','Plates on standby','Café table setup with a phone rig']
 ];
@@ -589,7 +605,10 @@ $('fgrid').querySelectorAll('.card').forEach(c => { hoverable(c); c.onclick = ()
 /* about */
 $('bgrid').innerHTML = BTS.map(([id,k,t,d]) => k === 'v'
   ? `<button class="pol" type="button" data-id="${id}" aria-label="Play ${esc(t)}, ${esc(d)}"><video src="v/${id}.mp4" poster="p/${id}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><i class="snd"></i><b>${esc(t)}</b><span>${esc(d)}</span></button>`
-  : `<figure class="pol" style="margin:0"><img src="i/${id}.jpg" alt="${esc(d)}" loading="lazy"><b>${esc(t)}</b><span>${esc(d)}</span></figure>`).join('');
+  : `<figure class="pol" style="margin:0"><img src="i/${id}.jpg" alt="${esc(d)}" loading="lazy"><b>${esc(t)}</b><span>${esc(d)}</span></figure>`).join('') + `<a class="pol next" href="#contact"><div class="box"><strong>Your shoot here?</strong><em>This spot is reserved for your brand’s behind the scenes.</em></div><b>Book the next one</b><span>Scroll down for my email and WhatsApp</span></a>`;
+{ const g = $('bgrid'), step = () => g.clientWidth * .8, upd = () => { $('bprev').disabled = g.scrollLeft < 8; $('bnext').disabled = g.scrollLeft + g.clientWidth > g.scrollWidth - 8; };
+  $('bprev').onclick = () => g.scrollBy({left: -step(), behavior: still ? 'auto' : 'smooth'}); $('bnext').onclick = () => g.scrollBy({left: step(), behavior: still ? 'auto' : 'smooth'});
+  g.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd(); }
 const BL = BTS.filter(b => b[1] === 'v').map(([id,,t,d]) => ({id, v:1, t, s:d}));
 $('bgrid').querySelectorAll('button.pol').forEach(b => b.onclick = () => open(BL, BL.findIndex(x => x.id === b.dataset.id)));
 $('svc').innerHTML = SVC.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
