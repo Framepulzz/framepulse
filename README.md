@@ -12,7 +12,7 @@ Framepulse is a one-person creative pipeline: planning, shooting, editing and de
 - **Films and personal work:** cinematic pieces and art projects.
 - **About:** services, and experience from 2021 to now.
 
-Clients include The Fisherman's Wharf, Miri, Specto Opticals, Madanant Constructions, Total Wireless, Electronic Hub, Jamsons, The Red Ginger, The Nami Organic, The Purple Fox and Sage University.
+Clients include The Fisherman's Wharf, Miri, Specto Opticals, Madanant Constructions, Prime Builders, Total Wireless, Electronic Hub, Jamsons, The Red Ginger, The Nami Organic, The Purple Fox and Sage University.
 
 ## Contact
 

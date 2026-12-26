@@ -176,6 +176,50 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
 @media(max-width:600px){.vw{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:56px 8px 10px}.vw>.round{display:none}.stage{grid-row:1}.mnav{display:flex!important}}
 .mnav{display:none;gap:10px;justify-content:center}
 
+/* ---------- fun layer ---------- */
+.vf{position:absolute;inset:clamp(10px,2vw,22px);pointer-events:none;z-index:1;font:600 13px/1 var(--body);letter-spacing:.04em;color:#fff}
+.vf i{position:absolute;width:34px;height:34px;border:0 solid rgba(255,255,255,.85)}
+.vf i:nth-child(1){top:0;left:0;border-top-width:3px;border-left-width:3px}
+.vf i:nth-child(2){top:0;right:0;border-top-width:3px;border-right-width:3px}
+.vf i:nth-child(3){bottom:0;left:0;border-bottom-width:3px;border-left-width:3px}
+.vf i:nth-child(4){bottom:0;right:0;border-bottom-width:3px;border-right-width:3px}
+.vf .rec{position:absolute;top:12px;left:48px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);padding:6px 10px;border-radius:6px}
+.vf .rec b{width:10px;height:10px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 10px #ff2a2a;animation:blink 1s steps(1) infinite}
+.vf .tc{font-variant-numeric:tabular-nums}
+.vf .cam{position:absolute;bottom:12px;right:48px;background:rgba(0,0,0,.35);padding:6px 10px;border-radius:6px}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:900px){.vf .cam{display:none}.vf{inset:8px}.vf .rec{top:6px;left:40px}.hero{padding-top:64px}}
+.hero .hgrid{position:relative;z-index:2}
+.name .beat{display:inline-block;transform-origin:8% 70%;animation:beat 2.8s ease-in-out infinite}
+@keyframes beat{0%,40%,100%{transform:scale(1)}8%{transform:scale(1.07)}16%{transform:scale(.99)}24%{transform:scale(1.04)}}
+.fanbox{position:relative}
+.fan{transition:transform .25s ease-out;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.sticker{position:absolute;left:-14px;bottom:4%;z-index:4;width:132px;height:132px;border-radius:50%;background:var(--yel);color:#000;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-8deg)}
+.sticker svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.sticker text{font:800 13.5px var(--body);letter-spacing:.14em;fill:#000}
+.sticker span{font:900 34px/1 var(--disp);transform:translateY(1px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.sticker{width:96px;height:96px;left:auto;right:-4px;bottom:auto;top:-46px}.sticker text{font-size:12.5px}.sticker span{font-size:26px}}
+.ticker{position:relative;padding:14px 0}
+.ticker::before,.ticker::after{content:"";position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,255,255,.85) 10px 22px,transparent 22px 34px);background-size:34px 9px;opacity:.85}
+.ticker::before{top:4px}.ticker::after{bottom:4px}
+.ticker::before,.ticker::after{-webkit-mask:linear-gradient(#000,#000);border-radius:2px}
+.card,.films .card{cursor:none}
+.pcur{position:fixed;left:0;top:0;z-index:50;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--yel);color:#000;display:grid;place-items:center;font:900 20px var(--disp);letter-spacing:.04em;pointer-events:none;transform:scale(0);transition:transform .18s cubic-bezier(.2,.8,.2,1.3)}
+.pcur.on{transform:scale(1)}
+@media(hover:none),(pointer:coarse){.pcur{display:none}.card,.films .card{cursor:pointer}}
+.deal{animation:deal .5s cubic-bezier(.2,.8,.2,1.15) both}
+@keyframes deal{from{opacity:0;transform:translateY(28px) rotate(-4deg) scale(.94)}}
+#grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;animation:grain .9s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-4%)}75%{transform:translate(-1%,3%)}}
+.wrapup{background:#000;padding:56px max(5vw,16px) 8px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.clap{position:relative;width:110px;height:84px;flex:none}
+.clap .top,.clap .bot{position:absolute;left:0;width:110px;border-radius:4px}
+.clap .bot{bottom:0;height:62px;background:#1a1a1a;border:2px solid #fff;display:grid;place-items:center;font:900 15px var(--disp);color:#fff;letter-spacing:.06em}
+.clap .top{top:0;height:18px;background:repeating-linear-gradient(-45deg,#fff 0 12px,#000 12px 24px);border:2px solid #fff;transform-origin:3px 100%;transform:rotate(-24deg);transition:transform .22s cubic-bezier(.6,0,.4,1.6)}
+.wrapup.snap .clap .top{transform:rotate(0)}
+.wrapup p{font:900 clamp(40px,7vw,84px)/1 var(--disp);text-transform:uppercase;color:#fff}
+@media(prefers-reduced-motion:reduce){.vf .rec b,.name .beat,.sticker svg,#grain,.deal{animation:none}.fan{transition:none;transform:none}.clap .top{transition:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.card img,.masonry img,.phone{transition:none}}
 </style>
 </head>
@@ -193,10 +237,11 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
 
 <header class="hero" id="top">
   <img src="i/hero.jpg" alt="Vaishnav shooting with a camera on a beach at sunset" fetchpriority="high">
+  <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec"><b></b>REC <span class="tc" id="tc">00:00:00:00</span></span><span class="cam">FRAMEPULSE CAM A</span></div>
   <div class="hgrid">
     <div>
       <p class="role">Vaishnav Saxena, senior visual content creator and filmmaker</p>
-      <h1 class="name" aria-label="Framepulse">Frame<br>pulse</h1>
+      <h1 class="name" aria-label="Framepulse">Frame<br><span class="beat">pulse</span></h1>
       <p class="lede">I plan, shoot, edit and design content for real estate, retail, restaurants, brands and creators. Pre-production to final grade, handled end to end with professional gear.</p>
       <div class="ctas">
         <a class="btn" href="#reels">Watch the reels</a>
@@ -209,7 +254,10 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
         <div><b>8</b><span>restaurant outlets shot for</span></div>
       </div>
     </div>
-    <div class="fan" id="fan"></div>
+    <div class="fanbox">
+      <div class="fan" id="fan"></div>
+      <div class="sticker" aria-hidden="true"><svg viewBox="0 0 132 132"><defs><path id="circ" d="M66,66 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text><textPath href="#circ">SHOOT ✦ EDIT ✦ DESIGN ✦ REPEAT ✦</textPath></text></svg><span>FP</span></div>
+    </div>
   </div>
 </header>
 
@@ -219,7 +267,7 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
   <div class="wrap">
     <div class="head">
       <div><h2>Shot and edited</h2></div>
-      <p class="lede">Reels I filmed and cut for restaurants, brands and personal creators. Hover to preview, click to watch with sound.</p>
+      <p class="lede">Reels I filmed, cut or generated with AI for real estate, retail, restaurants and brands. Hover to preview, click to watch with sound.</p>
     </div>
     <div class="chips" id="rchips" role="group" aria-label="Filter reels" style="margin-bottom:24px"></div>
     <div class="reels" id="rgrid"></div>
@@ -300,8 +348,11 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
   </div>
 </section>
 
+<div class="wrapup" id="wrapup" aria-hidden="true"><div class="clap"><div class="top"></div><div class="bot">SCENE 01</div></div><p>That's a wrap.</p></div>
 <footer><span>&copy; 2026 Framepulse, by Vaishnav Saxena</span><span>Photography, film, editing and design</span></footer>
 
+<canvas id="grain" aria-hidden="true"></canvas>
+<div class="pcur" id="pcur" aria-hidden="true">PLAY</div>
 <dialog id="dlg" aria-label="Viewer">
   <button class="round x" id="dclose" type="button" aria-label="Close">&#215;</button>
   <div class="vw">
@@ -335,8 +386,8 @@ const R = [
  ['rt-matsuda','Matsuda eyewear','Specto Opticals, product reel','rt'],
  ['rt-jamsons','Phone skins','Jamsons, in-store product reel','rt'],
  ['re-gogol','Gogol Vista Elite amenities','Madanant Constructions, Margao','re'],
- ['re-pb1','Personalise your home','Presenter-led real estate reel','re'],
- ['re-pb4','Home walkthrough','Presenter-led site tour','re'],
+ ['re-pb1','Personalise your home','Prime Builders, presenter-led reel','re'],
+ ['re-pb4','Home walkthrough','Prime Builders, presenter-led site tour','re'],
  ['fb-miri-drink','Around the World drinks','Miri, cinematic cocktail film','fb',1],
  ['fb-miri-steak','Sizzling Steak Festival','Miri, December ad','fb'],
  ['fb-miri-xmas','Holiday table','Miri, Christmas feast ad','fb'],
@@ -402,7 +453,7 @@ const TL = [
  ['2025–Mar 26',"Creative executive, The Fisherman's Wharf",'Agency'],
  ['Mar 26–now','Senior visual content creator, Marketing At Play, North Goa','Agency']
 ];
-const CLIENTS = ["The Fisherman's Wharf",'Miri','Specto Opticals','Madanant Constructions','Total Wireless','Electronic Hub','Jamsons','The Red Ginger','The Nami Organic','The Purple Fox','Sage University','Dhiyotech','Enchante','PVR Electricals'];
+const CLIENTS = ["The Fisherman's Wharf",'Miri','Specto Opticals','Madanant Constructions','Prime Builders','Total Wireless','Electronic Hub','Jamsons','The Red Ginger','The Nami Organic','The Purple Fox','Sage University','Dhiyotech','Enchante','PVR Electricals'];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -448,13 +499,14 @@ function hoverable(el){
 
 /* reels */
 const CATS = [['all','All'],['fb','Food and drink'],['re','Real estate'],['rt','Retail and products'],['br','Brands and creators'],['ai','AI content']];
-let rcat = 'all';
+let rcat = 'all', dealt = false;
 const rItems = () => R.filter(r => rcat === 'all' || r[3] === rcat).map(r => ({id:r[0], t:r[1], s:r[2], v:1, w:r[4]}));
 function drawReels(){
   const items = rItems();
   $('rchips').innerHTML = CATS.map(([k,l]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === rcat}">${l}<small>${k === 'all' ? R.length : R.filter(r => r[3] === k).length}</small></button>`).join('');
   $('rgrid').innerHTML = items.map((it,i) => `<button class="card${it.w ? ' wide' : ''}" type="button" data-id="${it.id}" data-i="${i}" aria-label="Play ${esc(it.t)}, ${esc(it.s)}"><img src="p/${it.id}.jpg" alt="" loading="lazy"><i class="play"></i><span class="cap"><b>${esc(it.t)}</b><span>${esc(it.s)}</span></span></button>`).join('');
-  $('rgrid').querySelectorAll('.card').forEach(c => { hoverable(c); c.onclick = () => open(items, +c.dataset.i); });
+  $('rgrid').querySelectorAll('.card').forEach((c, i) => { hoverable(c); c.onclick = () => open(items, +c.dataset.i); if (dealt && !still && i < 18) { c.classList.add('deal'); c.style.animationDelay = (i * 35) + 'ms'; } });
+  dealt = true;
 }
 $('rchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; rcat = b.dataset.k; drawReels(); });
 drawReels();
@@ -503,6 +555,38 @@ $('ways').innerHTML = W.map(([l,v,h,e]) => v ? `<a class="way${l === 'Email' ? '
 /* play background loops only while visible */
 const vis = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (still) return; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), {threshold: .15});
 document.querySelectorAll('#fan video, #cvid').forEach(v => vis.observe(v));
+/* ---------- fun layer ---------- */
+if (!still) {
+  // viewfinder timecode
+  const tc = $('tc'), t0 = performance.now(), p2 = n => String(n).padStart(2, '0');
+  setInterval(() => { const ms = performance.now() - t0, f = Math.floor(ms / 40) % 25, sec = Math.floor(ms / 1000); tc.textContent = `${p2(Math.floor(sec / 3600))}:${p2(Math.floor(sec / 60) % 60)}:${p2(sec % 60)}:${p2(f)}`; }, 40);
+  // film grain
+  const g = $('grain'), gc = g.getContext('2d'); g.width = 220; g.height = 220;
+  const img = gc.createImageData(220, 220); for (let k = 0; k < img.data.length; k += 4) { const v = Math.random() * 255; img.data[k] = img.data[k + 1] = img.data[k + 2] = v; img.data[k + 3] = 255; }
+  gc.putImageData(img, 0, 0); g.style.background = `url(${g.toDataURL()})`; g.width = g.height = 1;
+  // phones lean toward pointer
+  if (finePointer) {
+    const hero = document.querySelector('.hero'), fan = $('fan');
+    hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; fan.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg'); fan.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg'); });
+    hero.addEventListener('pointerleave', () => { fan.style.setProperty('--ry', '0deg'); fan.style.setProperty('--rx', '0deg'); });
+  }
+} else { $('grain').remove(); }
+
+// PLAY cursor over reels and films
+if (finePointer) {
+  const pc = $('pcur');
+  addEventListener('pointermove', e => { pc.style.left = e.clientX + 'px'; pc.style.top = e.clientY + 'px'; pc.classList.toggle('on', !!e.target.closest('.card') && !dlg.open); }, {passive: true});
+  addEventListener('pointerdown', () => pc.classList.remove('on'));
+}
+
+// stats count up
+const countUp = el => { const m = el.textContent.match(/^(\d+)(.*)$/); if (!m || still) return; const end = +m[1], suf = m[2], t1 = performance.now(), dur = 1400; const step = now => { const p = Math.min(1, (now - t1) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(end * e) + suf; if (p < 1) requestAnimationFrame(step); }; el.textContent = '0' + suf; requestAnimationFrame(step); };
+const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } }), {threshold: .6});
+document.querySelectorAll('.stats b, .big b').forEach(b => cio.observe(b));
+
+// clapperboard snaps shut at the end
+const wu = $('wrapup');
+new IntersectionObserver(es => es.forEach(e => wu.classList.toggle('snap', e.isIntersecting)), {threshold: .7}).observe(wu);
 }
 </script>
 </body>
