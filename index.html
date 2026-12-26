@@ -410,8 +410,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /* hero fan */
-const HERO = ['fb-miri-steak','rt-matsuda','re-gogol'];
-$('fan').innerHTML = HERO.map(id => { const r = R.find(x => x[0] === id); return `<figure class="phone" style="margin:0">${still ? `<img src="p/${id}.jpg" alt="">` : `<video src="v/${id}.mp4" poster="p/${id}.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>`}<figcaption>${esc(r[1])}</figcaption></figure>`; }).join('');
+const HERO = ['fb-miri-steak','rt-matsuda','re-pb1'];
+const HSTART = {'re-pb1': 24};
+$('fan').innerHTML = HERO.map(id => { const r = R.find(x => x[0] === id); return `<figure class="phone" style="margin:0">${still ? `<img src="p/${id}.jpg" alt="">` : `<video src="v/${id}.mp4${HSTART[id] ? '#t=' + HSTART[id] : ''}" poster="p/${id}.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>`}<figcaption>${esc(r[1])}</figcaption></figure>`; }).join('');
 
 /* ticker */
 const t = CLIENTS.map(c => `<span>${esc(c)}</span>`).join('');
