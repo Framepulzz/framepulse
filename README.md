@@ -6,13 +6,13 @@ The portfolio of **Vaishnav Saxena**, senior visual content creator and filmmake
 
 Framepulse is a one-person creative pipeline: planning, shooting, editing and design for real estate, retail, restaurants, brands and creators. The site shows the work itself rather than describing it:
 
-- **Reels:** 40 shot-and-edited reels, filterable by food and drink, real estate, retail and products, and brands and creators. Hover to preview, click to watch with sound.
+- **Reels:** 40 shot-and-edited reels, filterable by food and drink, real estate, retail and products, brands and creators, and AI content. Hover to preview, click to watch with sound.
 - **Stills:** food, drink and lifestyle photography.
 - **Graphic design:** event posters, festival campaigns and menus.
 - **Films and personal work:** cinematic pieces and art projects.
 - **About:** services, and experience from 2021 to now.
 
-Clients include The Fisherman's Wharf, Miri, Specto Opticals, Madanant Constructions, The Red Ginger, The Nami Organic, The Purple Fox and Sage University.
+Clients include The Fisherman's Wharf, Miri, Specto Opticals, Madanant Constructions, Total Wireless, Electronic Hub, Jamsons, The Red Ginger, The Nami Organic, The Purple Fox and Sage University.
 
 ## Contact
 
