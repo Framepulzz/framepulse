@@ -10,6 +10,7 @@ Framepulse is a one-person creative pipeline: planning, shooting, editing and de
 - **Stills:** food, drink and lifestyle photography.
 - **Graphic design:** event posters, festival campaigns and menus.
 - **Films and personal work:** cinematic pieces and art projects.
+- **Behind the scenes:** set clips and photos from real shoots, with the full kit laid out.
 - **About:** services, and experience from 2021 to now.
 
 Clients include The Fisherman's Wharf, Miri, Specto Opticals, Madanant Constructions, Prime Builders, Total Wireless, Electronic Hub, Jamsons, The Red Ginger, The Nami Organic, The Purple Fox and Sage University.

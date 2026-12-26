@@ -126,11 +126,31 @@ nav .btn{min-height:42px;padding:0 18px}
 .films .cap p{font-size:14px;color:var(--soft);line-height:1.4;margin-top:4px}
 @media(max-width:900px){.films{grid-template-columns:repeat(2,minmax(0,1fr))}.films .card{min-height:300px}}
 
+/* behind the scenes */
+.band.yel{background:var(--yel);color:#000}
+.band.yel .lede{color:#000}
+.pols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,34px);padding-top:10px}
+.pol{position:relative;display:block;width:100%;background:#fff;color:#000;padding:10px 10px 14px;border:0;border-radius:4px;text-align:left;font:inherit;box-shadow:0 18px 34px rgba(0,0,0,.22);transform:rotate(var(--r,0deg));transition:transform .25s cubic-bezier(.2,.8,.2,1.2)}
+.pol:nth-child(4n+1){--r:-2.4deg}.pol:nth-child(4n+2){--r:1.6deg}.pol:nth-child(4n+3){--r:-1deg}.pol:nth-child(4n){--r:2.2deg}
+.pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.03);z-index:2}
+.pol::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);transform:rotate(-3deg);z-index:2}
+.pol video,.pol img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:2px;background:#222}
+.pol b{display:block;margin-top:12px;font:900 clamp(18px,1.7vw,22px)/1.05 var(--disp);text-transform:uppercase}
+.pol span{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:#444}
+.pol .snd{position:absolute;top:20px;right:20px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
+.pol .snd::after{content:"";margin-left:3px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
+button.pol{cursor:pointer}
+@media(max-width:900px){.pols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hi{position:absolute;right:-10px;top:18px;background:var(--yel);color:#000;font:900 18px/1.05 var(--disp);text-transform:uppercase;padding:10px 14px;border-radius:6px;transform:rotate(4deg);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.said{margin-top:30px;padding:20px 22px;border:2px dashed rgba(255,255,255,.45);border-radius:14px}
+.said h3{margin-bottom:10px}
+.said ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.said li{background:rgba(0,0,0,.28);border-radius:999px;padding:7px 14px;font-size:15px}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
 .portrait{position:relative}
 .portrait img{width:100%;border-radius:16px;aspect-ratio:4/5;object-fit:cover}
-.bts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.bts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
 .bts img{border-radius:10px;aspect-ratio:1;object-fit:cover;width:100%}
 .about .lede{color:#fff;font-size:clamp(18px,1.8vw,22px);line-height:1.5}
 .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:36px}
@@ -204,10 +224,10 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
 .ticker::before,.ticker::after{content:"";position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,255,255,.85) 10px 22px,transparent 22px 34px);background-size:34px 9px;opacity:.85}
 .ticker::before{top:4px}.ticker::after{bottom:4px}
 .ticker::before,.ticker::after{-webkit-mask:linear-gradient(#000,#000);border-radius:2px}
-.card,.films .card{cursor:none}
+.card,.films .card,button.pol{cursor:none}
 .pcur{position:fixed;left:0;top:0;z-index:50;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--yel);color:#000;display:grid;place-items:center;font:900 20px var(--disp);letter-spacing:.04em;pointer-events:none;transform:scale(0);transition:transform .18s cubic-bezier(.2,.8,.2,1.3)}
 .pcur.on{transform:scale(1)}
-@media(hover:none),(pointer:coarse){.pcur{display:none}.card,.films .card{cursor:pointer}}
+@media(hover:none),(pointer:coarse){.pcur{display:none}.card,.films .card,button.pol{cursor:pointer}}
 .deal{animation:deal .5s cubic-bezier(.2,.8,.2,1.15) both}
 @keyframes deal{from{opacity:0;transform:translateY(28px) rotate(-4deg) scale(.94)}}
 #grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;animation:grain .9s steps(4) infinite}
@@ -229,7 +249,7 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
   <div class="wrap">
     <a class="brand" href="#top">Framepulse</a>
     <div class="links">
-      <a href="#reels">Reels</a><a href="#photos">Photos</a><a href="#design">Design</a><a href="#films">Films</a><a href="#about">About</a>
+      <a href="#reels">Reels</a><a href="#photos">Photos</a><a href="#design">Design</a><a href="#films">Films</a><a href="#bts">BTS</a><a href="#about">About</a>
     </div>
     <a class="btn" href="#contact">Hire me</a>
   </div>
@@ -240,9 +260,9 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
   <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec"><b></b>REC <span class="tc" id="tc">00:00:00:00</span></span><span class="cam">FRAMEPULSE CAM A</span></div>
   <div class="hgrid">
     <div>
-      <p class="role">Vaishnav Saxena, senior visual content creator and filmmaker</p>
+      <p class="role">Vaishnav Saxena, filmmaker and professional “one more take” guy</p>
       <h1 class="name" aria-label="Framepulse">Frame<br><span class="beat">pulse</span></h1>
-      <p class="lede">I plan, shoot, edit and design content for real estate, retail, restaurants, brands and creators. Pre-production to final grade, handled end to end with professional gear.</p>
+      <p class="lede">I plan it, shoot it, cut it and design the poster for it. Real estate, retail, restaurants, brands and creators, handled end to end, so you only have to explain the idea once.</p>
       <div class="ctas">
         <a class="btn" href="#reels">Watch the reels</a>
         <a class="btn ghost" href="#contact">Start a project</a>
@@ -251,7 +271,7 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
       <div class="stats">
         <div><b>1000+</b><span>videos edited</span></div>
         <div><b>300+</b><span>graphics designed</span></div>
-        <div><b>8</b><span>restaurant outlets shot for</span></div>
+        <div><b>8</b><span>restaurant kitchens survived</span></div>
       </div>
     </div>
     <div class="fanbox">
@@ -266,8 +286,8 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
 <section class="band black" id="reels">
   <div class="wrap">
     <div class="head">
-      <div><h2>Shot and edited</h2></div>
-      <p class="lede">Reels I filmed, cut or generated with AI for real estate, retail, restaurants and brands. Hover to preview, click to watch with sound.</p>
+      <div><h2>Scroll-stoppers</h2></div>
+      <p class="lede">Reels I filmed, cut or prompted for real estate, retail, restaurants and brands. Hover for a sneak peek, click for the full thing with sound.</p>
     </div>
     <div class="chips" id="rchips" role="group" aria-label="Filter reels" style="margin-bottom:24px"></div>
     <div class="reels" id="rgrid"></div>
@@ -276,9 +296,9 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
 
 <section class="band">
   <div class="wrap big">
-    <div><b>1000+</b><span>videos edited, from quick menu reels to long-form brand films</span></div>
-    <div><b>300+</b><span>posters, menus and social graphics designed</span></div>
-    <div><b>25M</b><span>Instagram views gained by a creator I shoot and edit for</span></div>
+    <div><b>1000+</b><span>videos edited, from 7-second menu reels to long-form brand films</span></div>
+    <div><b>300+</b><span>posters, menus and social graphics, and not one of them in Comic Sans</span></div>
+    <div><b>25M</b><span>Instagram views for a creator I shoot and edit for. The algorithm and I are on good terms.</span></div>
   </div>
 </section>
 
@@ -286,7 +306,7 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
   <div class="wrap">
     <div class="head">
       <h2>Stills</h2>
-      <p class="lede">Food, drinks and the people behind them, lit and shot on location and in studio.</p>
+      <p class="lede">Food, drinks and the people behind them, lit like they’re the main character.</p>
     </div>
     <div class="chips" id="pchips" role="group" aria-label="Filter photos" style="margin-bottom:24px"></div>
     <div class="masonry" id="pgrid"></div>
@@ -299,7 +319,7 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
     <div class="head">
       <div>
         <h2>Graphic design</h2>
-        <p class="lede" style="margin-top:12px">Event posters, festival campaigns and menus for The Fisherman's Wharf and The Red Ginger.</p>
+        <p class="lede" style="margin-top:12px">Event posters, festival campaigns and menus for The Fisherman's Wharf and The Red Ginger. Built to be read from across the room, and across the bar.</p>
       </div>
       <div class="railnav"><button class="round" id="rprev" type="button" aria-label="Previous posters">&#8249;</button><button class="round" id="rnext" type="button" aria-label="Next posters">&#8250;</button></div>
     </div>
@@ -311,25 +331,41 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
   <div class="wrap">
     <div class="head">
       <h2>Films and personal work</h2>
-      <p class="lede">Cinematic pieces and my own art projects, some shot on nothing more than a phone.</p>
+      <p class="lede">Cinematic pieces and my own art projects, some shot on nothing more than a phone and stubbornness.</p>
     </div>
     <div class="films" id="fgrid"></div>
+  </div>
+</section>
+
+<section class="band yel" id="bts">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Behind the scenes</h2></div>
+      <p class="lede">The part nobody posts: the softboxes, the gimbal squats and the twelfth take of the same line. Tap a clip to watch it with sound.</p>
+    </div>
+    <div class="pols" id="bgrid"></div>
   </div>
 </section>
 
 <section class="band" id="about">
   <div class="wrap about">
     <div class="portrait">
-      <img src="i/b7c386420a.jpg" alt="Vaishnav filming with a camera on a gimbal" loading="lazy">
+      <img src="i/me-selfie.jpg" alt="Vaishnav Saxena, mirror selfie in a black jacket and striped sweater" loading="lazy">
+      <span class="hi" aria-hidden="true">Hi, it’s me.<br>The guy behind the camera.</span>
       <div class="bts">
+        <img src="i/b7c386420a.jpg" alt="Vaishnav filming with a camera on a gimbal" loading="lazy">
         <img src="i/e2b16ff4b6.jpg" alt="Product shoot setup with softbox lighting" loading="lazy">
         <img src="i/42151bb486.jpg" alt="Vaishnav styling a product shot in studio" loading="lazy">
         <img src="i/6b6e03e216.jpg" alt="Green-screen studio with lights and camera" loading="lazy">
       </div>
     </div>
     <div>
-      <h2>One person, the whole pipeline</h2>
-      <p class="lede" style="margin-top:20px">I'm hands-on across the entire creative process, from pre-production planning to post-production polish. I direct, shoot, edit and design, so the idea you approve is the one that ships.</p>
+      <h2>One guy. Whole crew.</h2>
+      <p class="lede" style="margin-top:20px">I'm Vaishnav. I direct, shoot, edit and design, which saves you hiring four people and saves me explaining the brief four times. The idea you sign off on is the one that ships, colour-graded and captioned.</p>
+      <div class="said">
+        <h3>Overheard on my sets</h3>
+        <ul><li>“One more take. The last one, I promise.”</li><li>“Nobody touch the light.”</li><li>“Can we move the plate two centimetres left?”</li><li>“Don’t eat the hero dish yet.”</li><li>“That was perfect. Again, but faster.”</li></ul>
+      </div>
       <div class="services" id="svc"></div>
       <div class="timeline">
         <h3>Experience</h3>
@@ -343,7 +379,7 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
   <video src="v/088abeb11f.mp4" poster="p/088abeb11f.jpg" muted loop playsinline preload="none" id="cvid" aria-hidden="true"></video>
   <div class="wrap">
     <h2>Got a menu, a launch or a story to tell?</h2>
-    <p class="lede">Tell me what you're making. I'll come back with a plan for the shoot, the edit and the graphics.</p>
+    <p class="lede">Send the brief, a voice note or a very long WhatsApp. I'll come back with a plan for the shoot, the edit and the graphics, and I reply faster than my renders.</p>
     <div class="ways" id="ways"></div>
   </div>
 </section>
@@ -432,16 +468,26 @@ const F = [
 ];
 const P = {"food":[["9e43c70d1b",640,800],["2c67fe2002",640,800],["03e145b967",640,800],["4de2effaaf",640,800],["c0d71dd8ec",533,800],["f36ec43c72",533,800],["ce527ed505",533,800],["fbed21b77f",533,800],["a8b27d184f",533,800],["ce5a0cb6f5",639,799],["a3f88f37fa",640,800],["c44fd1dc90",640,800],["752f9bfe5e",640,800],["461571f43d",533,800],["7262d970c1",532,800],["6648ec4353",800,533],["ca352711ae",639,799],["17e01415b9",640,800],["9502b41800",800,533],["db7c380a12",640,800],["4b6b301dc5",533,800],["9c4dc85805",533,800],["7e59b15029",639,799],["4a86a7112b",533,800],["9083c51f38",640,800],["caddfd5e2e",640,800],["ce080d4acf",640,800],["0ea8cbc358",800,533],["6dae3812cb",800,800],["0fb3619a61",640,800],["562feaa029",640,800],["5dd7496e63",800,640],["e95dd29cc1",533,800],["9f60005e6d",640,800],["da40fe28b1",533,800],["3ae7dcf527",640,800],["9c2ac92425",533,800],["4e80b323a0",640,800],["a6384022ff",640,800],["5fb5caf545",533,800],["8f6bfbdec8",533,800],["bf09dbbba5",640,800],["16f4718646",640,800],["b19176a5d9",800,800],["2d51808a1c",640,800],["434950c9c0",800,800],["98fccc63f0",640,800],["e897cf0f4d",533,800]],"people":[["dfc5b81f45",450,800],["61966b8d51",730,799],["7618ea1830",798,799],["7a4d0f08ba",800,578],["e08e389dee",798,448],["210da3e828",533,800],["09eaf4efad",533,800],["91fa5abdbe",800,533],["2a33c064ee",533,800],["baa7145a9d",800,533]],"design":[["97db6ad8c1",450,800],["00563c13cb",450,800],["e379d620b8",450,800],["aaa0eae530",563,799],["b8d35d3104",450,800],["3b8af14271",450,800],["0b9dae69d9",450,800],["5c2ec7fbfe",450,800],["54619c2d0c",566,800],["434ed70343",566,800],["aead105b4e",566,800],["1590d98063",450,800],["f5e380ff58",450,800],["6132177cf7",450,800],["eee92d809c",800,800],["47981d0635",800,800]]};
 const SVC = [
- ['Photography','Product, food and events'],
- ['Videography and cinematography','For every industry, on location or in studio'],
- ['Video editing','Fast cuts, grades, text-heavy and long-form'],
- ['Motion graphics','Titles, infographics and animated text'],
- ['AI reels','AI-assisted visuals and edits'],
- ['Motion and video ads','Launches, offers and promotions'],
- ['Graphic design','Posters, menus and social campaigns'],
- ['3D and CGI','Product visuals and 3D scenes'],
- ['Personal branding','Founder, expert and creator content'],
- ['Real estate and retail','Property walkthroughs, amenity reels and store launches']
+ ['Photography','Food that looks like it wants to be eaten, products that look like they want to be bought'],
+ ['Videography and cinematography','On location, in studio, and now and then on a half-built floor'],
+ ['Video editing','Fast cuts, clean grades and captions that land on the beat'],
+ ['Motion graphics','Text that moves with a purpose, not just because it can'],
+ ['AI reels','Prompted, directed and edited, not just generated'],
+ ['Motion and video ads','Launches, offers and anything with the word “sale” in it'],
+ ['Graphic design','Posters, menus and feeds people stop scrolling for'],
+ ['3D and CGI','Product shots that don’t need a studio, or physics'],
+ ['Personal branding','Making founders look as good on camera as they are at their jobs'],
+ ['Real estate and retail','Walkthroughs, amenity reels and store launches that sell the square footage']
+];
+const BTS = [
+ ['bts-1','v','Two cams, one blazer','Interview setup with a cage rig and monitor'],
+ ['bts-2','v','Two softboxes, one sandwich','Food shoot, lit like a movie star'],
+ ['bts-gear','i','The whole kit','Two cameras, two gimbals, a drone, mics and one very round flash'],
+ ['bts-5','v','Directing a squirrel','Yes, really. Gimbal low, mascot high'],
+ ['bts-4','v','The reflector did the heavy lifting','Outdoor interview, softbox and bounce'],
+ ['bts-xea','i','Waiting for the founder’s call to end','XEA Commercial Leasing office shoot'],
+ ['bts-6','v','Site tour, mid-construction','Presenter-led real estate shoot'],
+ ['bts-3','v','Plates on standby','Café table setup with a phone rig']
 ];
 const TL = [
  ['2021–22','PVR Electricals and Mechanical Works, Vasco, Goa','Freelance'],
@@ -541,6 +587,11 @@ $('fgrid').innerHTML = F.map((f,i) => `<button class="card${f[3] ? ' wide' : ''}
 $('fgrid').querySelectorAll('.card').forEach(c => { hoverable(c); c.onclick = () => open(FI, +c.dataset.i); });
 
 /* about */
+$('bgrid').innerHTML = BTS.map(([id,k,t,d]) => k === 'v'
+  ? `<button class="pol" type="button" data-id="${id}" aria-label="Play ${esc(t)}, ${esc(d)}"><video src="v/${id}.mp4" poster="p/${id}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><i class="snd"></i><b>${esc(t)}</b><span>${esc(d)}</span></button>`
+  : `<figure class="pol" style="margin:0"><img src="i/${id}.jpg" alt="${esc(d)}" loading="lazy"><b>${esc(t)}</b><span>${esc(d)}</span></figure>`).join('');
+const BL = BTS.filter(b => b[1] === 'v').map(([id,,t,d]) => ({id, v:1, t, s:d}));
+$('bgrid').querySelectorAll('button.pol').forEach(b => b.onclick = () => open(BL, BL.findIndex(x => x.id === b.dataset.id)));
 $('svc').innerHTML = SVC.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
 $('tl').innerHTML = TL.map(x => `<li><time>${esc(x[0])}</time><span>${esc(x[1])}</span><em>${esc(x[2])}</em></li>`).join('');
 
@@ -554,7 +605,7 @@ $('ways').innerHTML = W.map(([l,v,h,e]) => v ? `<a class="way${l === 'Email' ? '
 
 /* play background loops only while visible */
 const vis = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (still) return; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), {threshold: .15});
-document.querySelectorAll('#fan video, #cvid').forEach(v => vis.observe(v));
+document.querySelectorAll('#fan video, #cvid, #bgrid video').forEach(v => vis.observe(v));
 /* ---------- fun layer ---------- */
 if (!still) {
   // viewfinder timecode
@@ -575,7 +626,7 @@ if (!still) {
 // PLAY cursor over reels and films
 if (finePointer) {
   const pc = $('pcur');
-  addEventListener('pointermove', e => { pc.style.left = e.clientX + 'px'; pc.style.top = e.clientY + 'px'; pc.classList.toggle('on', !!e.target.closest('.card') && !dlg.open); }, {passive: true});
+  addEventListener('pointermove', e => { pc.style.left = e.clientX + 'px'; pc.style.top = e.clientY + 'px'; pc.classList.toggle('on', !!e.target.closest('.card, button.pol') && !dlg.open); }, {passive: true});
   addEventListener('pointerdown', () => pc.classList.remove('on'));
 }
 
