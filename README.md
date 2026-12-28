@@ -10,6 +10,7 @@ Framepulse is a one-person creative pipeline: planning, shooting, editing and de
 - **Stills:** food, drink and lifestyle photography.
 - **Graphic design:** event posters, festival campaigns and menus.
 - **Films and personal work:** cinematic pieces and art projects.
+- **Mode dial:** a camera-style dial in the corner jumps between sections, and the whole page turns like a cube with a film slate in between.
 - **Behind the scenes:** set clips and photos from real shoots, with the full kit laid out.
 - **About:** services, and experience from 2021 to now.
 
